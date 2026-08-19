@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+    <div>
+        <h1 class="h2 mb-1">Access Dashboard</h1>
+        <p class="text-muted mb-0">A quick overview of the environment, permissions, and the current user role.</p>
+    </div>
+    <div class="text-lg-end">
+        {% if current_role %}
+        <span class="badge text-bg-dark fs-6">Current role: {{ current_role.name }}</span>
+        {% else %}
+        <span class="badge text-bg-warning fs-6">No role assigned</span>
+        {% endif %}
+    </div>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Roles</p>
+                <h2 class="display-6 mb-0">{{ stats.roles }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Modules</p>
+                <h2 class="display-6 mb-0">{{ stats.modules }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Permissions</p>
+                <h2 class="display-6 mb-0">{{ stats.permissions }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Users without roles</p>
+                <h2 class="display-6 mb-0">{{ stats.users_without_role }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h3 class="h5 mb-3">Permissions in my role</h3>
+                {% for module_name, permission_names in permission_groups %}
+                <div class="mb-3">
+                    <p class="fw-semibold mb-2">{{ module_name }}</p>
+                    <div>
+                        {% for permission_name in permission_names %}
+                        <span class="badge text-bg-secondary me-1 mb-1">{{ permission_name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-muted mb-0">No permissions are linked to your current role.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <h3 class="h5 mb-3">Roles with the most users</h3>
+                <ul class="list-group list-group-flush">
+                    {% for role in top_roles %}
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span>{{ role.name }}</span>
+                        <span class="badge text-bg-dark">{{ role.user_count }}</span>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item px-0 text-muted">No roles have been created yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h3 class="h5 mb-3">Recent users</h3>
+                <ul class="list-group list-group-flush">
+                    {% for account in recent_users %}
+                    <li class="list-group-item px-0">
+                        <div class="fw-semibold">{{ account.username }}</div>
+                        <div class="small text-muted">{{ account.email|default:"No email" }}</div>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item px-0 text-muted">No users found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

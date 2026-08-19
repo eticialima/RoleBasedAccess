@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="mb-4">
+                    <h2 class="mb-1">Manage user role</h2>
+                    <p class="text-muted mb-0">Choose which role should be assigned to <strong>{{ target_user.username }}</strong>.</p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label for="role" class="form-label">Role</label>
+                        <select id="role" name="role" class="form-select">
+                            <option value="">No role</option>
+                            {% for role in roles %}
+                            <option value="{{ role.id }}" {% if user_role and user_role.role_id == role.id %}selected{% endif %}>
+                                {{ role.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">Removing the role will block access to protected areas.</div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Save</button>
+                        <a href="{% url 'user_role_list' %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

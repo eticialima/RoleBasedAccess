@@ -1,4 +1,1 @@
-Django==5.1.7
-asgiref==3.8.1
-sqlparse==0.5.3
-typing-extensions==4.12.2
+Django==5.2 

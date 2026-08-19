@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xl-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-5 text-center">
+                <h1 class="h3 mb-3">Your account does not have a role yet</h1>
+                <p class="text-muted mb-4">You signed in successfully, but an administrator still needs to assign a role to your account before protected areas become available.</p>
+                <div class="row g-3 text-start">
+                    <div class="col-md-4">
+                        <div class="rounded border p-3 h-100 bg-light-subtle">
+                            <p class="text-muted mb-1">Roles</p>
+                            <p class="h4 mb-0">{{ stats.roles }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="rounded border p-3 h-100 bg-light-subtle">
+                            <p class="text-muted mb-1">Users</p>
+                            <p class="h4 mb-0">{{ stats.users }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="rounded border p-3 h-100 bg-light-subtle">
+                            <p class="text-muted mb-1">Without roles</p>
+                            <p class="h4 mb-0">{{ stats.users_without_role }}</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="small text-muted mt-4 mb-0">If you manage this system, sign in to Django Admin with a superuser account to make the initial assignment.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,84 +1,48 @@
-# Sistema de Controle de Acesso Baseado em Funções
+# Role-Based Access
 
-Este é um sistema de controle de acesso baseado em funções (RBAC) desenvolvido com Django. O sistema permite gerenciar usuários, funções e permissões de forma eficiente.
+A simple Django project for managing roles, permissions, modules, and user access.
 
-## Módulos
+![Project preview](src/preview.png)
 
-O sistema possui três módulos principais:
-- **Usuário Padrão**: Gerenciamento de perfil e configurações básicas
-- **Colaborador**: Gerenciamento de tarefas
-- **Gerente**: Gerenciamento de projetos e usuários
+## What it does
 
-## Configuração do Ambiente
+- Create and edit roles
+- Assign roles to users
+- Organize permissions by module
+- View a small access dashboard
+- Handle users without roles gracefully
 
-1. Certifique-se de ter Python 3.10+ instalado
-2. Clone o repositório
-3. Crie um ambiente virtual:
+## Stack
+
+- Python
+- Django
+- SQLite
+- Bootstrap
+
+## Quick start
+
+1. Create a virtual environment
+2. Install the dependencies
+3. Run migrations
+4. Create a superuser
+5. Load the initial RBAC data
+6. Start the server
+
 ```bash
-python -m venv venv
-```
-
-4. Ative o ambiente virtual:
-```bash
-source venv/bin/activate  # Linux/Mac
-```
-
-5. Instale as dependências:
-```bash
-pip install django
-```
-
-6. Execute as migrações:
-```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
 python manage.py migrate
-```
-
-7. Crie um superusuário:
-```bash
 python manage.py createsuperuser
-```
-
-8. Configure os dados iniciais:
-```bash
 python manage.py setup_initial_data
-```
-
-9. Inicie o servidor:
-```bash
 python manage.py runserver
 ```
 
-## Estrutura de Permissões
+## Main areas
 
-### Usuário Padrão
-- visualizar_perfil
-- editar_perfil
-- alterar_senha
-
-### Colaborador
-- visualizar_tarefas
-- criar_tarefa
-- editar_tarefa
-- excluir_tarefa
-
-### Gerente
-- gerenciar_usuarios
-- criar_projeto
-- editar_projeto
-- excluir_projeto
-- visualizar_relatorios
-
-## Desenvolvimento
-
-O projeto utiliza:
-- Django 5.1+
-- Python 3.10+
-- SQLite (padrão)
-
-## Contribuição
-
-1. Faça um Fork do projeto
-2. Crie uma branch para sua feature
-3. Commit suas mudanças
-4. Push para a branch
-5. Crie um Pull Request
+- `Dashboard`: overview of roles, modules, permissions, and users
+- `Roles`: create access profiles
+- `Users`: assign or remove roles
+- `Modules`: group permissions by area
+- `Permissions`: define what each role can do
+ 
